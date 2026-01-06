@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If You Want - エンジニアの手取りと心を守るSES | ifyouwant.work</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Hide scrollbar for horizontal scrolling areas */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 pb-20 md:pb-0">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-slate-900 tracking-tight">
+                        <span class="text-orange-500">If</span> You Want
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-slate-600 hover:text-indigo-600 transition-colors">If You Wantについて</a>
+                    <a href="#merit" class="text-slate-600 hover:text-indigo-600 transition-colors">選ばれる理由</a>
+                    <a href="#jobs" class="text-slate-600 hover:text-indigo-600 transition-colors">案件例</a>
+                    <button onclick="scrollToContact()" class="bg-indigo-600 text-white px-5 py-2 rounded-full hover:bg-indigo-700 transition-colors font-medium">
+                        まずは話を聞いてみる
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                        <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full z-40">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
+                <a href="#about" onclick="closeMenu()" class="block px-3 py-3 text-slate-600 border-b border-slate-50">If You Wantについて</a>
+                <a href="#merit" onclick="closeMenu()" class="block px-3 py-3 text-slate-600 border-b border-slate-50">選ばれる理由</a>
+                <a href="#jobs" onclick="closeMenu()" class="block px-3 py-3 text-slate-600 border-b border-slate-50">案件例</a>
+                <a href="#simulation" onclick="closeMenu()" class="block px-3 py-3 text-slate-600 border-b border-slate-50">報酬の仕組み</a>
+                <button onclick="scrollToContact()" class="w-full text-left mt-4 bg-indigo-600 text-white px-4 py-3 rounded-lg font-medium">
+                    まずは話を聞いてみる
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 bg-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-10"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Column: Text -->
+                <div>
+                    <!-- Transparency Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 text-sm font-bold mb-6 backdrop-blur-sm shadow-[0_0_15px_rgba(99,102,241,0.3)]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span>単価・マージン完全公開 / 還元率90%水準</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-6">
+                        <span class="block text-indigo-400 text-xl md:text-2xl mb-4 font-medium tracking-wider">
+                            “現場ガチャ”とブラックSESに疲れた30代へ。
+                        </span>
+                        あなたの市場価値を<br />
+                        <span class="text-white border-b-4 border-indigo-600">手取りに直結</span>させる。
+                    </h1>
+                    <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                        「If You Want」は、エンジニアの手取り最大化を目指すエージェントサービスです。<br />
+                        マージンも現場の事情もすべて正直に話します。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <button onclick="scrollToContact()" class="bg-indigo-600 text-white px-8 py-4 rounded-lg text-lg font-bold hover:bg-indigo-500 transition-all shadow-lg hover:shadow-indigo-500/30 flex items-center justify-center gap-2">
+                            まずは話だけ聞いてみたい 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual Hook -->
+                <div class="hidden md:block relative">
+                    <div class="absolute inset-0 bg-indigo-600/20 blur-3xl rounded-full"></div>
+                    <div class="relative bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <div class="flex justify-between items-center mb-4 border-b border-white/10 pb-4">
+                            <span class="text-indigo-200 text-sm font-medium">実際の案件例（Java開発）</span>
+                            <span class="bg-indigo-600 text-xs px-2 py-1 rounded text-white">実話</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm text-slate-300">クライアント発注額（単価）</p>
+                                <p class="text-2xl font-bold text-white">800,000<span class="text-sm font-normal text-slate-400 ml-1">円</span></p>
+                            </div>
+                            <div class="flex justify-center text-indigo-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transform md:rotate-0 rotate-90">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </div>
+                            <div class="bg-indigo-900/40 p-4 rounded-lg border border-indigo-500/30">
+                                <p class="text-sm text-indigo-200 mb-1">エンジニアへの支払額</p>
+                                <div class="flex items-end gap-2">
+                                    <p class="text-3xl font-bold text-white text-transparent bg-clip-text bg-gradient-to-r from-white to-indigo-200">730,000</p>
+                                    <span class="text-sm text-slate-400 mb-1">円</span>
+                                </div>
+                                <p class="text-xs text-indigo-300 mt-2 text-right">※会社利益は7万円のみ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Cases Section (New!) -->
+    <section id="jobs" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">現在紹介可能な案件例</h2>
+                <p class="text-slate-600">※ご経験・スキルにより単価は変動します。あくまで一例です。</p>
+            </div>
+
+            <!-- Horizontal Scroll on Mobile / Grid on Desktop -->
+            <div class="flex overflow-x-auto md:grid md:grid-cols-3 lg:grid-cols-5 gap-6 pb-6 scrollbar-hide snap-x">
+                
+                <!-- Job Card 1 -->
+                <div class="min-w-[280px] bg-white rounded-xl shadow-sm border border-slate-200 p-6 snap-center hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">Java</span>
+                        <span class="text-slate-400 text-xs">フルリモート</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">金融系基幹システム開発</h3>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-500">単価目安</p>
+                        <p class="text-2xl font-bold text-indigo-600">75〜85<span class="text-sm text-slate-600 font-normal">万円</span></p>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-slate-100 pt-3">
+                        Spring Boot経験3年以上。基本設計〜テストまで。長期安定案件です。
+                    </p>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="min-w-[280px] bg-white rounded-xl shadow-sm border border-slate-200 p-6 snap-center hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2 py-1 rounded">Go言語</span>
+                        <span class="text-slate-400 text-xs">週1出社</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">動画配信プラットフォーム</h3>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-500">単価目安</p>
+                        <p class="text-2xl font-bold text-indigo-600">85〜95<span class="text-sm text-slate-600 font-normal">万円</span></p>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-slate-100 pt-3">
+                        高トラフィックなWebサービスのバックエンド。Goの実務経験必須。
+                    </p>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="min-w-[280px] bg-white rounded-xl shadow-sm border border-slate-200 p-6 snap-center hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-orange-100 text-orange-800 text-xs font-bold px-2 py-1 rounded">AWS</span>
+                        <span class="text-slate-400 text-xs">フルリモート</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">SRE / インフラ構築</h3>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-500">単価目安</p>
+                        <p class="text-2xl font-bold text-indigo-600">80〜90<span class="text-sm text-slate-600 font-normal">万円</span></p>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-slate-100 pt-3">
+                        TerraformによるIaC化、CI/CDパイプライン構築。モダンな環境です。
+                    </p>
+                </div>
+
+                <!-- Job Card 4 -->
+                <div class="min-w-[280px] bg-white rounded-xl shadow-sm border border-slate-200 p-6 snap-center hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">React</span>
+                        <span class="text-slate-400 text-xs">フルリモート</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">SaaSフロントエンド開発</h3>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-500">単価目安</p>
+                        <p class="text-2xl font-bold text-indigo-600">70〜80<span class="text-sm text-slate-600 font-normal">万円</span></p>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-slate-100 pt-3">
+                        TypeScript, Next.js環境。デザイナーと連携しUI/UXを改善できる方。
+                    </p>
+                </div>
+
+                <!-- Job Card 5 -->
+                <div class="min-w-[280px] bg-white rounded-xl shadow-sm border border-slate-200 p-6 snap-center hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded">PMO</span>
+                        <span class="text-slate-400 text-xs">ハイブリッド</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">DXプロジェクト推進支援</h3>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-500">単価目安</p>
+                        <p class="text-2xl font-bold text-indigo-600">90〜110<span class="text-sm text-slate-600 font-normal">万円</span></p>
+                    </div>
+                    <p class="text-sm text-slate-600 border-t border-slate-100 pt-3">
+                        大規模案件の進捗管理、課題管理。コンサルファーム出身者歓迎。
+                    </p>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-8">
+                 <p class="text-sm text-slate-500 mb-4 md:hidden">横にスクロールして他の案件も見れます &rarr;</p>
+                 <button onclick="scrollToContact()" class="inline-flex items-center gap-2 text-indigo-600 font-bold border-b-2 border-indigo-600 hover:text-indigo-800 hover:border-indigo-800 transition-colors">
+                     非公開案件も含めて相談する
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                     </svg>
+                 </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differences / Merits Section -->
+    <section id="merit" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">なぜ、30代エンジニアに選ばれるのか</h2>
+                <p class="text-slate-600">大手や他社SESとは違う、If You Wantならではの約束。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="mb-4 bg-indigo-50 w-14 h-14 rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600">
+                            <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"></path>
+                            <path d="M4 6v12c0 1.1.9 2 2 2h14v-4"></path>
+                            <path d="M18 12a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v-8h-4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">単価・マージン公開</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">「いくらで受けて、いくら払うか」を隠しません。納得感のない中抜きは一切なし。あなたの市場価値をそのまま収入に反映させます。</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="mb-4 bg-indigo-50 w-14 h-14 rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">現場ガチャなし</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">事前にNG条件（残業、人間関係、レガシー環境など）を徹底ヒアリング。納得できない案件に無理やりアサインすることはありません。</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="mb-4 bg-indigo-50 w-14 h-14 rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">長期で付き合う</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">単発の案件紹介で終わりではなく、次案件のつなぎやキャリアプランも含めて相談可能。フリーランスの孤独感を解消します。</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-slate-50 p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="mb-4 bg-indigo-50 w-14 h-14 rounded-full flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">実体験ベースの相談</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">法人化、節税、小規模企業共済、iDeCoなど、将来のお金の話もサポート。実体験に基づいたリアルなアドバイスが可能です。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulation Section (Detailed) -->
+    <section id="simulation" class="py-16 bg-indigo-900 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">報酬の仕組み</h2>
+                <p class="text-indigo-200">派手な福利厚生はありませんが、その分「手取り」で還元します。</p>
+            </div>
+
+            <div class="bg-white text-slate-800 rounded-2xl shadow-xl overflow-hidden mb-12">
+                <div class="p-8 md:p-12">
+                    <h3 class="text-2xl font-bold text-center mb-8">月額単価 80万円 の場合</h3>
+                    
+                    <div class="flex flex-col md:flex-row gap-4 items-center justify-center mb-8">
+                        <div class="w-full md:w-1/3 bg-slate-100 p-6 rounded-xl text-center">
+                            <p class="text-sm text-slate-500 mb-1">クライアント発注額</p>
+                            <p class="text-2xl font-bold text-slate-700">80万円</p>
+                        </div>
+                        <div class="text-slate-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden md:block mx-auto">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                            <span class="md:hidden">▼</span>
+                        </div>
+                        <div class="w-full md:w-1/3 bg-indigo-50 border-2 border-indigo-500 p-6 rounded-xl text-center transform scale-105 shadow-lg relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white text-xs px-3 py-1 rounded-full">
+                                あなたの取分
+                            </div>
+                            <p class="text-sm text-indigo-800 mb-1">エンジニア報酬</p>
+                            <p class="text-3xl font-bold text-indigo-700">70〜73万円</p>
+                            <p class="text-xs text-indigo-600 mt-2">※還元率 90%前後の水準</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 text-sm text-slate-600 bg-slate-50 p-6 rounded-lg">
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span>雇用形態</span>
+                            <span class="font-bold text-slate-800">業務委託（準委任）契約</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span>支払サイト</span>
+                            <span class="font-bold text-slate-800">末締め翌月25日払い（30日サイト等も相談可）</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span>消費税</span>
+                            <span class="font-bold text-slate-800">外税（インボイス対応相談可）</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span>契約期間</span>
+                            <span class="font-bold text-slate-800">3ヶ月更新がメイン</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Message -->
+    <section id="about" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="w-48 h-48 flex-shrink-0 bg-slate-200 rounded-full overflow-hidden border-4 border-slate-100 shadow-inner">
+                    <!-- Placeholder for Founder Image -->
+                    <div class="w-full h-full flex items-center justify-center bg-slate-300 text-slate-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">サービスへの想い</h3>
+                    <p class="text-sm text-indigo-600 font-bold mb-4">If You Want サービス責任者</p>
+                    <div class="space-y-4 text-slate-600 leading-relaxed">
+                        <p>
+                            はじめまして。If You Wantです。<br/>
+                            私自身、長年エンジニアとして現場に出ていました。
+                        </p>
+                        <p>
+                            そこで見てきたのは、不透明な商流で搾取される構造や、エンジニアの希望を無視したアサインでした。「もっと個人のスキルが正当に評価され、安心して働ける環境を作りたい」と思い、このサービスを立ち上げました。
+                        </p>
+                        <p>
+                            サービスを大きくすることには興味がありません。その分、関わってくれる一人ひとりのエンジニアに対して、誠実に向き合いたいと思っています。
+                        </p>
+                        <p class="font-bold text-slate-800">
+                            「好きなときに仕事を止められる自由」と「いつでも働ける安心」。
+                            この2つを両立できる状態を、一緒につくっていきましょう。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl font-bold text-slate-900">よくある質問</h2>
+            </div>
+            <div class="space-y-4">
+                <!-- FAQ Item: Contracting Entity (Legal Clarity) -->
+                <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-bold text-slate-800">契約先はどの会社になりますか？</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 transform transition-transform duration-200">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="hidden px-6 pb-4 pt-0 text-slate-600 text-sm leading-relaxed bg-slate-50 border-t border-slate-100">
+                        <div class="py-3">
+                            本サービス「If You Want」は株式会社Dearismが運営しております。契約は運営会社である株式会社Dearismとの業務委託契約となります。
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ Item 1 -->
+                <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none" onclick="toggleFAQ(this)">
+                        <span class="font-bold text-slate-800">どんなスキルセットが対象ですか？</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 transform transition-transform duration-200">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="hidden px-6 pb-4 pt-0 text-slate-600 text-sm leading-relaxed bg-slate-50 border-t border-slate-100">
+                        <div class="py-3">
+                            主にJava, PHP, Ruby, Python, GoなどのWeb系開発言語や、AWS/Azureなどのインフラ構築経験がある方を求めています。経験年数3年以上の方が多いですが、まずはご相談ください。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white mb-12 md:mb-0">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">お問い合わせ</h2>
+                <p class="text-slate-600">
+                    まずは現在の単価や状況をお聞かせください。<br />
+                    無理な営業は一切いたしません。LINEまたはフォームよりご連絡ください。
+                </p>
+            </div>
+
+            <div class="bg-slate-50 p-8 rounded-2xl shadow-sm border border-slate-200">
+                <form class="space-y-6" onsubmit="event.preventDefault()">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">お名前</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="山田 太郎" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">メールアドレス</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="example@ifyouwant.work" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">現在の状況・ご相談内容</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all" placeholder="現在Javaで開発をしていますが、単価に不満があり..."></textarea>
+                    </div>
+                    <button class="w-full bg-indigo-600 text-white font-bold py-4 rounded-lg hover:bg-indigo-700 transition-colors shadow-md flex justify-center items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        送信する
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Operating Company Info -->
+    <footer class="bg-slate-900 text-slate-400 py-12 pb-32 md:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-8 mb-8">
+                <!-- Brand Info -->
+                <div class="text-center md:text-left md:w-1/2">
+                    <span class="text-2xl font-bold text-white tracking-tight">
+                        <span class="text-orange-500">If</span> You Want
+                    </span>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-400">
+                        エンジニアの「手取り」と「心」を守るためのエージェントサービス。<br>
+                        透明性のある契約と、エンジニアファーストのサポートを提供します。
+                    </p>
+                </div>
+                
+                <!-- Operating Company Info (Legal Requirement & Trust) -->
+                <div class="text-center md:text-right md:w-1/2">
+                    <h4 class="text-white font-bold mb-3">運営会社</h4>
+                    <div class="text-sm space-y-2">
+                        <p class="font-bold text-slate-300">株式会社Dearism</p>
+                        <div class="flex justify-center md:justify-end gap-4 mt-4">
+                            <a href="#" class="hover:text-white transition-colors">プライバシーポリシー</a>
+                            <a href="#" class="hover:text-white transition-colors">会社概要</a>
+                            <a href="#" class="hover:text-white transition-colors">特定商取引法に基づく表記</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 text-center text-xs">
+                &copy; <span id="year"></span> If You Want (Operated by Dearism Inc.) All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Footer (New!) -->
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-3 flex gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50 md:hidden">
+        <a href="https://line.me/" target="_blank" class="flex-1 bg-[#06C755] text-white font-bold py-3 rounded-lg flex justify-center items-center gap-2 hover:bg-[#05b34c] transition-colors">
+            <!-- LINE Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-white">
+                <path d="M12 2C6.48 2 2 5.92 2 10.76C2 13.9 4.14 16.66 7.32 18.12C7.62 18.25 7.74 18.49 7.67 18.84L7.33 20.65C7.29 20.87 7.55 21.05 7.73 20.93C9.69 19.82 11.64 18.27 12.38 17.88C12.25 17.89 12.12 17.89 12 17.89C17.52 17.89 22 13.97 22 9.13C22 4.29 17.52 2 12 2Z"/>
+            </svg>
+            LINEで相談
+        </a>
+        <button onclick="scrollToContact()" class="flex-1 bg-indigo-600 text-white font-bold py-3 rounded-lg flex justify-center items-center gap-2 hover:bg-indigo-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            応募フォーム
+        </button>
+    </div>
+
+    <!-- Scripts for Interactivity -->
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                iconMenu.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconMenu.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        });
+
+        // Close menu function for links
+        function closeMenu() {
+            isMenuOpen = false;
+            mobileMenu.classList.add('hidden');
+            iconMenu.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+        }
+
+        // Scroll to Contact
+        function scrollToContact() {
+            closeMenu();
+            const element = document.getElementById('contact');
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // FAQ Toggle Logic
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            // Toggle hidden class on content
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
